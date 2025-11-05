@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Cumpleaños</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      text-align: center;
+      margin-top: 55px;
+    }
+
+    .recuadro {
+      display: inline-block;
+      background-color: #d1ecf1;
+      color: #145f46;
+      border: 3px solid #185e58;
+      border-radius: 12px;
+      padding: 22px 44px;
+      margin-top: 22px;
+      width: 325px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="date"] {
+      margin: 12px;
+      padding: 7px;
+    }
+
+    input[type="button"] {
+      background-color: #228897;
+      color: white;
+      border: none;
+      padding: 10px 17px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    input[type="button"]:hover {
+      background-color: #248392;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Calculadora de Cumpleaños</h2>
+
+  <label for="fecha">Fecha de nacimiento:</label>
+  <input type="date" id="fecha" name="fecha">
+  <input type="button" value="Calcular" onclick="miFuncion()">
+
+  <div class="recuadro" id="resultado">
+    <p>Pon tu fecha de nacimiento y presiona <b>Calcular</b>.</p>
+  </div>
+
+  <script>
+    function miFuncion() {
+      const fechaInput = document.getElementById("fecha").value;
+      const fechaDeNacimiento = new Date(fechaInput);
+      const ahora = new Date(Date.now());
+      const anoActual = ahora.getFullYear();
+
+      let edad = anoActual - fechaDeNacimiento.getFullYear();
+      const haCumplido = 
+        ahora.getMonth() > fechaDeNacimiento.getMonth() ||
+        (ahora.getMonth() === fechaDeNacimiento.getMonth() && ahora.getDate() >= fechaDeNacimiento.getDate());
+      if (!haCumplido) edad -= 1;
+
+      const mayorEdad = edad >= 18 ? "Eres mayor de edad." : "Eres menor de edad.";
+
+      let proCumple = new Date(anoActual, fechaDeNacimiento.getMonth(), fechaDeNacimiento.getDate());
+      if (proxCumple < ahora) {
+        proxCumple.setFullYear(anoActual + 1);
+      }
+
+      const msRestantes = proxCumple - ahora;
+      const diasRestantes = Math.ceil(msRestantes / (1000 * 60 * 60 * 24));
+
+      document.getElementById("resultado").innerHTML = `
+        <h3>Resultado:</h3>
+        <p>Tu edad: <b>${edad}</b> años</p>
+        <p>${mayorEdad}</p>
+        <p>Faltan <b>${diasRestantes}</b> días para tu próximo cumpleaños</p>
+      `;
+    }
+
+</script>
+<script src="act_10_Izan.js">
+  
+</script>
+</body>
+</html>
